@@ -8,17 +8,20 @@ public class HelloApp {
         }
 
         // Case 2: Arguments provided
-        StringBuilder names = new StringBuilder();
+        StringBuilder nameBuilder = new StringBuilder();
 
-        // Enhanced for loop to iterate through args
+        // Enhanced for loop
         for (String name : args) {
-            // Add comma only if it's not the first element
-            if (names.length() > 0) {
-                names.append(", ");
-            }
-            names.append(name);
+            nameBuilder.append(name).append(", ");
+        }
+
+        // Remove trailing ", "
+        String names = "";
+        if (nameBuilder.length() > 0) {
+            names = nameBuilder.substring(0, nameBuilder.length() - 2);
         }
 
         // Print final greeting
-        System.out.println("Hello, " + names.toString() + "!");
-    }}
+        System.out.println("Hello, " + names + "!");
+    }
+}
