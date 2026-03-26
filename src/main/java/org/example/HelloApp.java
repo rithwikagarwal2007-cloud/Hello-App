@@ -2,28 +2,23 @@ package org.example;
 
 public class HelloApp {
     public static void main(String[] args){
-        String message;
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
+            return;
+        }
 
-    if (args.length > 0) {
+        // Case 2: Arguments provided
+        StringBuilder names = new StringBuilder();
 
-            StringBuilder names = new StringBuilder();
-
-
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
-
-
-                if (i < args.length - 1) {
-                    names.append(", ");
-                }
+        // Enhanced for loop to iterate through args
+        for (String name : args) {
+            // Add comma only if it's not the first element
+            if (names.length() > 0) {
+                names.append(", ");
             }
-
-            message = "Hello, " + names.toString() + "!";
-        }
-        else {
-
-            message = "Hello, World!";
+            names.append(name);
         }
 
-        System.out.println(message);
+        // Print final greeting
+        System.out.println("Hello, " + names.toString() + "!");
     }}
