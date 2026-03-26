@@ -7,21 +7,10 @@ public class HelloApp {
             return;
         }
 
-        // Case 2: Arguments provided
-        StringBuilder nameBuilder = new StringBuilder();
+        // Case 2: Arguments present - use String.join()
+        String names = String.join(", ", args);
 
-        // Enhanced for loop
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-
-        // Remove trailing ", "
-        String names = "";
-        if (nameBuilder.length() > 0) {
-            names = nameBuilder.substring(0, nameBuilder.length() - 2);
-        }
-
-        // Print final greeting
+        // Print greeting
         System.out.println("Hello, " + names + "!");
     }
 }
